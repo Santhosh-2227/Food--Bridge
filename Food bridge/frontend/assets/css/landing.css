@@ -1,0 +1,573 @@
+/* ==========================================================================
+   FoodBridge Landing & Public Pages Styles (Reference-Matched Forest Green)
+   ========================================================================== */
+
+/* Dark Forest Green Hero */
+.hero {
+  position: relative;
+  padding: 58px 0 76px;
+  background:
+    radial-gradient(circle at 82% 24%, rgba(47, 163, 104, 0.34), transparent 46%),
+    radial-gradient(circle at 12% 85%, rgba(255, 255, 255, 0.06), transparent 40%),
+    linear-gradient(135deg, #092619 0%, #11402a 55%, #175739 100%);
+  color: var(--white);
+  overflow: hidden;
+}
+
+.hero-decor {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.float-leaf,
+.float-heart {
+  position: absolute;
+  opacity: 0.22;
+  animation: gentleFloat 6s ease-in-out infinite;
+}
+
+.float-leaf-1 { top: 14%; left: 4%; font-size: 1.5rem; }
+.float-leaf-2 { bottom: 18%; left: 46%; font-size: 1.35rem; animation-delay: 1.8s; }
+.float-heart-1 { top: 18%; right: 44%; font-size: 1.25rem; animation-delay: 1s; }
+.float-heart-2 { bottom: 14%; right: 6%; font-size: 1.4rem; animation-delay: 2.6s; }
+
+@keyframes gentleFloat {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50%      { transform: translateY(-10px) rotate(5deg); }
+}
+
+.hero-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1.06fr 0.94fr;
+  align-items: center;
+  gap: 48px;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(8px);
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #bff5d6;
+  margin-bottom: 18px;
+}
+
+.hero-badge-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #4ade80;
+  box-shadow: 0 0 0 4px rgba(74, 222, 128, 0.24);
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.35rem, 4.5vw, 3.6rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  color: var(--white);
+}
+
+.hero-desc {
+  margin-top: 18px;
+  font-size: 1.08rem;
+  color: #d4e8dc;
+  max-width: 520px;
+}
+
+.hero-cta {
+  margin-top: 28px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.hero-btn-primary {
+  background: #2fa368;
+  color: var(--white);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+}
+
+.hero-btn-primary:hover {
+  background: #38b876;
+  transform: translateY(-2px);
+}
+
+.hero-btn-glass {
+  background: rgba(255, 255, 255, 0.14);
+  color: var(--white);
+  border: 1.5px solid rgba(255, 255, 255, 0.34);
+  backdrop-filter: blur(8px);
+}
+
+.hero-btn-glass:hover {
+  background: rgba(255, 255, 255, 0.24);
+  transform: translateY(-2px);
+}
+
+/* Hero Floating Stat Cards (matching reference) */
+.hero-stats-row {
+  margin-top: 34px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.hero-stat-card {
+  background: rgba(255, 255, 255, 0.95);
+  color: var(--ink-900);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  box-shadow: var(--shadow-md);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transition: transform var(--transition);
+}
+
+.hero-stat-card:hover {
+  transform: translateY(-3px);
+}
+
+.hero-stat-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--green-100);
+  color: var(--green-700);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.hero-stat-card strong {
+  display: block;
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--green-900);
+  line-height: 1.1;
+}
+
+.hero-stat-card span {
+  font-size: 0.76rem;
+  color: var(--ink-500);
+  font-weight: 600;
+}
+
+/* Hero Visual */
+.hero-visual {
+  position: relative;
+}
+
+.hero-image-frame {
+  position: relative;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.35);
+  border: 5px solid rgba(255, 255, 255, 0.22);
+  aspect-ratio: 4 / 3.8;
+  background: var(--green-800);
+}
+
+.hero-image-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-float-card {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.96);
+  color: var(--ink-900);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: var(--radius-pill);
+  padding: 10px 16px;
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.hero-float-top {
+  top: 18px;
+  right: -14px;
+}
+
+.hero-float-bottom {
+  bottom: 18px;
+  left: -14px;
+  border-radius: var(--radius-md);
+}
+
+/* Sections */
+.section {
+  padding: 76px 0;
+}
+
+.section-cream {
+  background: var(--cream-100);
+}
+
+.section-white {
+  background: var(--white);
+}
+
+.section-header-center {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 48px;
+}
+
+.section-header-center .section-subtitle {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Why FoodBridge + Recent Activity Split (matching reference) */
+.why-activity-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 0.95fr;
+  gap: 32px;
+  align-items: start;
+}
+
+.why-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.why-mini-card {
+  background: var(--green-50);
+  border: 1px solid #d9ebe0;
+  border-radius: var(--radius-md);
+  padding: 20px;
+  transition: all var(--transition);
+}
+
+.why-mini-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-sm);
+  background: var(--white);
+}
+
+.why-mini-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: var(--white);
+  color: var(--green-700);
+  display: grid;
+  place-items: center;
+  margin-bottom: 12px;
+  box-shadow: var(--shadow-xs);
+}
+
+.why-mini-card h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.why-mini-card p {
+  font-size: 0.86rem;
+  color: var(--ink-500);
+}
+
+.activity-feed-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: 24px;
+  box-shadow: var(--shadow-md);
+}
+
+.activity-feed-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.activity-feed-item:last-child {
+  border-bottom: none;
+}
+
+.activity-thumb {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  object-fit: cover;
+  flex-shrink: 0;
+  background: var(--green-100);
+}
+
+/* Choose Your Portal (Dark Green Section matching reference) */
+.portal-showcase {
+  background:
+    radial-gradient(circle at 50% 0%, rgba(47, 163, 104, 0.25), transparent 55%),
+    linear-gradient(160deg, #092619 0%, #103b27 100%);
+  color: var(--white);
+  padding: 84px 0;
+}
+
+.portal-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.portal-select-card {
+  background: var(--white);
+  color: var(--ink-900);
+  border-radius: var(--radius-xl);
+  padding: 32px 26px;
+  text-align: center;
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.24);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.portal-select-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 28px 54px rgba(0, 0, 0, 0.34);
+}
+
+.portal-illustration {
+  width: 84px;
+  height: 84px;
+  border-radius: 22px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 20px;
+}
+
+.portal-donor .portal-illustration { background: #e3f3ea; color: var(--portal-donor); }
+.portal-ngo .portal-illustration   { background: #efeaff; color: var(--portal-ngo); }
+.portal-admin .portal-illustration { background: #e6f0ff; color: var(--portal-admin); }
+
+.portal-select-card h3 {
+  font-size: 1.35rem;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.portal-select-card p {
+  font-size: 0.92rem;
+  color: var(--ink-500);
+  margin-bottom: 22px;
+  flex: 1;
+}
+
+.btn-portal-donor { background: var(--portal-donor); color: var(--white); width: 100%; }
+.btn-portal-ngo   { background: var(--portal-ngo); color: var(--white); width: 100%; }
+.btn-portal-admin { background: var(--portal-admin); color: var(--white); width: 100%; }
+
+.btn-portal-donor:hover,
+.btn-portal-ngo:hover,
+.btn-portal-admin:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+/* How It Works & Categories */
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.step-card {
+  padding: 28px 24px;
+}
+
+.step-number {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: var(--green-100);
+  color: var(--green-800);
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  margin-bottom: 16px;
+}
+
+/* Food Rescue Alert System Banner (matching reference bottom strip) */
+.rescue-banner {
+  background: linear-gradient(135deg, #0b2e1f 0%, #144830 100%);
+  color: var(--white);
+  border-radius: var(--radius-xl);
+  padding: 36px 32px;
+  box-shadow: var(--shadow-lg);
+}
+
+.rescue-flow {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.rescue-node {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  font-size: 0.85rem;
+}
+
+.rescue-node strong {
+  display: block;
+  color: #a8f0c6;
+  margin-bottom: 4px;
+}
+
+/* Impact Band */
+.impact-band {
+  background: linear-gradient(135deg, #0d3322 0%, #1b593c 100%);
+  color: var(--white);
+  padding: 72px 0;
+}
+
+.impact-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.impact-card {
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: var(--radius-lg);
+  padding: 26px 22px;
+}
+
+.impact-value {
+  font-family: var(--font-display);
+  font-size: 2.35rem;
+  font-weight: 700;
+  color: #9ef0c0;
+}
+
+/* About & Auth Split */
+.about-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.about-image {
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  aspect-ratio: 4 / 3;
+}
+
+.about-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.page-hero {
+  background: linear-gradient(135deg, #0b2e1f 0%, #154e34 100%);
+  color: var(--white);
+  padding: 52px 0 42px;
+}
+
+.page-hero .section-title { color: var(--white); }
+.page-hero .section-subtitle { color: #cfe5d8; }
+
+.auth-wrapper {
+  min-height: calc(100vh - 110px);
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+}
+
+.auth-aside {
+  background: linear-gradient(155deg, #092619, #165236);
+  color: var(--white);
+  padding: 56px 48px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.auth-main {
+  padding: 44px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--cream-50);
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 490px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: 34px;
+  box-shadow: var(--shadow-md);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .why-activity-grid,
+  .portal-cards-grid,
+  .impact-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .rescue-flow {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 860px) {
+  .hero-grid,
+  .why-activity-grid,
+  .about-split,
+  .auth-wrapper,
+  .steps-grid,
+  .portal-cards-grid {
+    grid-template-columns: 1fr;
+  }
+  .hero-stats-row {
+    grid-template-columns: 1fr;
+  }
+  .hero-float-top,
+  .hero-float-bottom {
+    position: static;
+    margin-top: 10px;
+  }
+  .auth-aside {
+    display: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .why-cards-grid,
+  .impact-grid,
+  .rescue-flow {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Discounted Food Marketplace — FoodBridge</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Kannada:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/variables.css" />
+  <link rel="stylesheet" href="assets/css/main.css" />
+  <link rel="stylesheet" href="assets/css/landing.css" />
+  <link rel="stylesheet" href="assets/css/dashboard.css" />
+</head>
+<body>
+  <div class="lang-topbar">
+    <div class="lang-topbar-inner">
+      <span>FoodBridge &mdash; Discounted Surplus Marketplace</span>
+      <div class="lang-switcher">
+        <button type="button" class="lang-btn active" data-lang-btn="en">English</button>
+        <button type="button" class="lang-btn" data-lang-btn="kn">ಕನ್ನಡ</button>
+        <button type="button" class="lang-btn" data-lang-btn="hi">हिन्दी</button>
+      </div>
+    </div>
+  </div>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand-logo"><span class="brand-mark">&#128154;</span> FoodBridge</a>
+      <ul class="nav-links">
+        <li><a href="index.html" data-i18n="nav.home">Home</a></li>
+        <li><a href="marketplace.html" class="active" data-i18n="dash.marketplace">Food Marketplace</a></li>
+        <li><a href="track.html" data-i18n="nav.track">Track Donation</a></li>
+      </ul>
+      <div class="nav-actions" data-auth-nav data-base-prefix="">
+        <a href="donor/login.html" class="btn btn-secondary btn-sm">Donor Login</a>
+        <a href="ngo/login.html" class="btn btn-primary btn-sm">NGO Login</a>
+      </div>
+      <button type="button" class="mobile-menu-btn" aria-label="Toggle Menu">&#9776;</button>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="container">
+      <span class="section-eyebrow" style="background:rgba(255,255,255,0.14);color:#a8f0c6;">Food Rescue Marketplace</span>
+      <h1 class="section-title" data-i18n="mkt.title">Discounted Food Marketplace</h1>
+      <p class="section-subtitle" data-i18n="mkt.subtitle">
+        Safe, verified surplus food rescued before its pickup deadline at discounted community prices. Reserve now and pay at pickup.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:36px;">
+    <div class="container">
+      <div class="filter-bar">
+        <input id="mktSearchInput" class="form-control search-input" placeholder="Search food or pickup area..." />
+        <select id="mktCategoryFilter" class="form-control">
+          <option value="">All Categories</option>
+          <option>Cooked Meals</option>
+          <option>Bakery &amp; Snacks</option>
+          <option>Fresh Produce</option>
+          <option>Packaged &amp; Dry Goods</option>
+        </select>
+      </div>
+
+      <div id="marketplaceGrid" class="food-grid"></div>
+    </div>
+  </section>
+
+  <!-- Pickup Reservation Modal (Pay at Pickup — no fake online payment) -->
+  <div id="mktOrderModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 style="font-size:1.25rem;">Reserve Surplus Food (Pay at Pickup)</h2>
+        <button type="button" id="closeMktOrderModal" class="modal-close">&times;</button>
+      </div>
+      <div id="mktOrderSummary" style="margin-bottom:14px;"></div>
+      <form id="mktOrderForm" novalidate>
+        <input type="hidden" id="moListingCode" />
+        <div class="form-group"><label class="form-label">Your Name</label><input id="moBuyerName" class="form-control" required data-validate /><span class="form-error"></span></div>
+        <div class="form-group"><label class="form-label">Phone / Contact</label><input id="moBuyerContact" class="form-control" required data-validate /><span class="form-error"></span></div>
+        <div class="form-group"><label class="form-label">Quantity (Portions)</label><input id="moQty" type="number" min="1" value="1" class="form-control" required data-validate /><span class="form-error"></span></div>
+        <p style="font-size:0.82rem;color:var(--ink-500);margin-bottom:14px;">
+          Note: FoodBridge reserves your portions for pickup. Payment is settled directly at the pickup location.
+        </p>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Confirm Pickup Reservation</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/food-images.js"></script>
+  <script src="assets/js/api-client.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script src="assets/js/marketplace.js"></script>
+</body>
+</html>

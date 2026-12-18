@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard — FoodBridge</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Kannada:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/variables.css" />
+  <link rel="stylesheet" href="../assets/css/main.css" />
+  <link rel="stylesheet" href="../assets/css/dashboard.css" />
+</head>
+<body>
+  <div class="lang-topbar">
+    <div class="lang-topbar-inner" style="max-width:100%;">
+      <span>FoodBridge &mdash; Admin Operations Console</span>
+      <div class="lang-switcher">
+        <button type="button" class="lang-btn active" data-lang-btn="en">English</button>
+        <button type="button" class="lang-btn" data-lang-btn="kn">ಕನ್ನಡ</button>
+        <button type="button" class="lang-btn" data-lang-btn="hi">हिन्दी</button>
+      </div>
+    </div>
+  </div>
+
+  <header class="navbar">
+    <div class="container nav-inner" style="max-width:100%;">
+      <a href="../index.html" class="brand-logo"><span class="brand-mark">&#128154;</span> FoodBridge</a>
+      <div style="display:flex;align-items:center;gap:12px;">
+        <a href="../marketplace.html" class="btn btn-secondary btn-sm" data-i18n="dash.marketplace">Food Marketplace</a>
+        <div class="nav-dropdown" id="notifBellDropdown">
+          <button type="button" id="notifBellBtn" class="btn btn-secondary btn-sm" data-dropdown-toggle aria-label="Notifications">
+            &#128276; <span id="notifUnreadBadge" class="badge badge-danger" style="display:none;padding:2px 6px;font-size:0.7rem;">0</span>
+          </button>
+          <div class="nav-dropdown-menu" style="width:320px;padding:0;overflow:hidden;">
+            <div style="padding:10px 12px;font-weight:700;border-bottom:1px solid var(--border);background:var(--cream-100);">Notifications</div>
+            <div id="notifDropdownList" style="max-height:280px;overflow-y:auto;"></div>
+          </div>
+        </div>
+        <button type="button" id="topLogoutBtn" class="btn btn-danger btn-sm" data-i18n="nav.signOut">Sign Out</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="portal-layout">
+    <aside class="portal-sidebar">
+      <div>
+        <span class="portal-role-pill">Admin Console</span>
+        <ul class="sidebar-nav">
+          <li><button type="button" class="sidebar-link active" data-panel="panel-overview" data-i18n="dash.overview">Dashboard</button></li>
+          <li><button type="button" class="sidebar-link" data-panel="panel-donors" data-i18n="dash.manageDonors">Manage Donors</button></li>
+          <li><button type="button" class="sidebar-link" data-panel="panel-ngos" data-i18n="dash.manageNgos">Manage NGOs</button></li>
+          <li><button type="button" class="sidebar-link" data-panel="panel-donations" data-i18n="dash.manageDonations">Manage Donations</button></li>
+          <li><button type="button" class="sidebar-link" data-panel="panel-requests" data-i18n="dash.manageRequests">Manage Requests</button></li>
+          <li><button type="button" class="sidebar-link" data-panel="panel-deliveries" data-i18n="dash.manageDeliveries">Manage Deliveries</button></li>
+          <li><button type="button" class="sidebar-link" data-panel="panel-rescue" data-i18n="dash.rescue">Food Rescue Monitoring</button></li>
+          <li><button type="button" class="sidebar-link" data-panel="panel-marketplace" data-i18n="dash.marketplace">Food Marketplace</button></li>
+          <li><button type="button" class="sidebar-link" data-panel="panel-notifications" data-i18n="dash.notifications">Notifications</button></li>
+          <li><button type="button" class="sidebar-link" data-panel="panel-analytics" data-i18n="dash.analytics">Analytics and Reports</button></li>
+          <li><button type="button" class="sidebar-link" data-panel="panel-settings" data-i18n="dash.settings">Settings</button></li>
+          <li><button type="button" id="sidebarLogoutBtn" class="sidebar-link" data-i18n="nav.signOut">Logout</button></li>
+        </ul>
+      </div>
+      <div class="sidebar-user-box">
+        <strong id="adminUserName">Administrator</strong>
+        <span>FoodBridge Operations</span>
+      </div>
+    </aside>
+
+    <main class="portal-main">
+      <div class="portal-header">
+        <div>
+          <h1 data-i18n="dash.adminTitle">Admin Dashboard</h1>
+          <p>Real-time platform overview, Food Rescue monitoring, and distribution analytics from MySQL.</p>
+        </div>
+        <button type="button" id="runRescueNowBtn" class="btn btn-primary btn-sm">Run Rescue &amp; Expiry Check</button>
+      </div>
+
+      <!-- 1. Dashboard Overview -->
+      <section id="panel-overview" class="portal-panel active">
+        <div class="kpi-grid">
+          <div class="kpi-card"><div><div class="kpi-label">Total Users</div><div class="kpi-value" id="kpiAdminUsers">0</div></div><div class="kpi-icon">&#128101;</div></div>
+          <div class="kpi-card"><div><div class="kpi-label">Total Donors</div><div class="kpi-value" id="kpiAdminDonors">0</div></div><div class="kpi-icon">&#129367;</div></div>
+          <div class="kpi-card"><div><div class="kpi-label">Total NGOs</div><div class="kpi-value" id="kpiAdminNgos">0</div></div><div class="kpi-icon">&#127968;</div></div>
+          <div class="kpi-card"><div><div class="kpi-label">Total Donations</div><div class="kpi-value" id="kpiAdminDonations">0</div></div><div class="kpi-icon">&#128230;</div></div>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi-card"><div><div class="kpi-label">Pending Donations</div><div class="kpi-value" id="kpiAdminPending">0</div></div><div class="kpi-icon">&#9203;</div></div>
+          <div class="kpi-card"><div><div class="kpi-label">Accepted Donations</div><div class="kpi-value" id="kpiAdminAccepted">0</div></div><div class="kpi-icon">&#128666;</div></div>
+          <div class="kpi-card"><div><div class="kpi-label">Delivered Food</div><div class="kpi-value" id="kpiAdminCompleted">0</div></div><div class="kpi-icon">&#10004;</div></div>
+          <div class="kpi-card"><div><div class="kpi-label">Expired Food</div><div class="kpi-value" id="kpiAdminExpired">0</div></div><div class="kpi-icon">&#9888;</div></div>
+        </div>
+
+        <div class="charts-grid">
+          <div class="chart-card">
+            <div class="chart-header"><h3>Donation Trends (Meals)</h3><span class="badge badge-completed">Live MySQL</span></div>
+            <div id="monthlyBarChart" class="bar-chart"></div>
+          </div>
+          <div class="chart-card">
+            <div class="chart-header"><h3>Food Distribution by Category</h3><span class="badge badge-accepted">Live Split</span></div>
+            <div id="categoryDonutChart" class="donut-wrap"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Manage Donors -->
+      <section id="panel-donors" class="portal-panel">
+        <h2 style="font-size:1.2rem;margin-bottom:14px;">Registered Food Donors</h2>
+        <div class="table-card"><div class="table-responsive"><table class="data-table"><thead><tr><th>User ID</th><th>Organization</th><th>Contact</th><th>Type</th><th>Email</th><th>Status</th></tr></thead><tbody id="adminDonorsTable"></tbody></table></div></div>
+      </section>
+
+      <!-- 3. Manage NGOs -->
+      <section id="panel-ngos" class="portal-panel">
+        <h2 style="font-size:1.2rem;margin-bottom:14px;">Registered Partner NGOs</h2>
+        <div class="table-card"><div class="table-responsive"><table class="data-table"><thead><tr><th>NGO ID</th><th>NGO Name</th><th>Coordinator</th><th>Reg. Number</th><th>Email</th><th>Status</th></tr></thead><tbody id="adminNgosTable"></tbody></table></div></div>
+      </section>
+
+      <!-- 4. Manage Donations -->
+      <section id="panel-donations" class="portal-panel">
+        <h2 style="font-size:1.2rem;margin-bottom:14px;">All Food Donations</h2>
+        <div class="table-card"><div class="table-responsive"><table class="data-table"><thead><tr><th>ID</th><th>Food Item</th><th>Donor</th><th>Assigned NGO</th><th>Status</th><th>Update Status</th></tr></thead><tbody id="adminDonationsTable"></tbody></table></div></div>
+      </section>
+
+      <!-- 5. Manage Requests -->
+      <section id="panel-requests" class="portal-panel">
+        <h2 style="font-size:1.2rem;margin-bottom:14px;">Manage NGO Requests</h2>
+        <div class="table-card"><div class="table-responsive"><table class="data-table"><thead><tr><th>Request ID</th><th>Donation ID</th><th>NGO</th><th>Food Item</th><th>Notes</th><th>Status / Action</th></tr></thead><tbody id="adminRequestsTable"></tbody></table></div></div>
+      </section>
+
+      <!-- 6. Manage Deliveries -->
+      <section id="panel-deliveries" class="portal-panel">
+        <h2 style="font-size:1.2rem;margin-bottom:14px;">Active Pickups &amp; Deliveries</h2>
+        <div class="table-card"><div class="table-responsive"><table class="data-table"><thead><tr><th>ID</th><th>Food Item</th><th>Donor</th><th>NGO</th><th>Status</th><th>Track</th></tr></thead><tbody id="adminDeliveriesTable"></tbody></table></div></div>
+      </section>
+
+      <!-- 7. Food Rescue Monitoring -->
+      <section id="panel-rescue" class="portal-panel">
+        <h2 style="font-size:1.2rem;margin-bottom:14px;">Food Rescue Halfway Monitoring</h2>
+        <div class="table-card"><div class="table-responsive"><table class="data-table"><thead><tr><th>Donation ID</th><th>Food Item</th><th>Halfway Time</th><th>Deadline</th><th>Alert Sent</th><th>Rescue Action</th><th>Status</th></tr></thead><tbody id="adminRescueTable"></tbody></table></div></div>
+      </section>
+
+      <!-- 8. Food Marketplace -->
+      <section id="panel-marketplace" class="portal-panel">
+        <h2 style="font-size:1.2rem;margin-bottom:14px;">Discounted Marketplace Listings &amp; Orders</h2>
+        <div class="table-card" style="margin-bottom:24px;"><div class="table-responsive"><table class="data-table"><thead><tr><th>Listing ID</th><th>Food Name</th><th>Discounted</th><th>Remaining Qty</th><th>Deadline</th><th>Active</th><th>Toggle</th></tr></thead><tbody id="adminMktListingsTable"></tbody></table></div></div>
+        <h3 style="margin-bottom:10px;">Pickup Reservation Orders</h3>
+        <div class="table-card"><div class="table-responsive"><table class="data-table"><thead><tr><th>Order ID</th><th>Food</th><th>Buyer</th><th>Contact</th><th>Qty</th><th>Pay at Pickup</th><th>Status</th></tr></thead><tbody id="adminMktOrdersTable"></tbody></table></div></div>
+      </section>
+
+      <!-- 9. Notifications -->
+      <section id="panel-notifications" class="portal-panel">
+        <h2 style="font-size:1.25rem;margin-bottom:14px;" data-i18n="dash.notifications">Notifications</h2>
+        <div id="adminNotificationsList" class="card" style="padding:0;overflow:hidden;"></div>
+      </section>
+
+      <!-- 10. Analytics and Reports -->
+      <section id="panel-analytics" class="portal-panel">
+        <h2 style="font-size:1.25rem;margin-bottom:14px;" data-i18n="dash.analytics">Analytics and Reports</h2>
+        <div id="adminAnalyticsSummary" class="card"></div>
+      </section>
+
+      <!-- 11. Settings -->
+      <section id="panel-settings" class="portal-panel">
+        <div class="card" style="max-width:560px;">
+          <h2 style="margin-bottom:12px;" data-i18n="dash.settings">Admin Settings</h2>
+          <p style="color:var(--ink-500);margin-bottom:16px;">Manage your administrator profile or trigger manual Food Rescue &amp; expiry enforcement.</p>
+          <a href="../profile.html" class="btn btn-primary">Open Profile Settings</a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="../assets/js/i18n.js"></script>
+  <script src="../assets/js/food-images.js"></script>
+  <script src="../assets/js/api-client.js"></script>
+  <script src="../assets/js/auth.js"></script>
+  <script src="../assets/js/ui.js"></script>
+  <script src="../assets/js/admin.js"></script>
+</body>
+</html>

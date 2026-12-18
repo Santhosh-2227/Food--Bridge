@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>User Profile — FoodBridge</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/variables.css" />
+  <link rel="stylesheet" href="assets/css/main.css" />
+  <link rel="stylesheet" href="assets/css/landing.css" />
+</head>
+<body>
+    <div class="lang-topbar">
+    <div class="lang-topbar-inner">
+      <span>FoodBridge &mdash; Connecting Surplus Food with People in Need</span>
+      <div class="lang-switcher" role="group" aria-label="Language Selector">
+        <button type="button" class="lang-btn active" data-lang-btn="en">English</button>
+        <button type="button" class="lang-btn" data-lang-btn="kn">?????</button>
+        <button type="button" class="lang-btn" data-lang-btn="hi">??????</button>
+      </div>
+    </div>
+  </div>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand-logo"><span class="brand-mark">FB</span> FoodBridge</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="track.html">Track Donation</a></li>
+        <li><a href="about.html">About Us</a></li>
+      </ul>
+      <div class="nav-actions" data-auth-nav data-base-prefix="">
+        <a href="donor/login.html" class="btn btn-secondary btn-sm">Sign In</a>
+      </div>
+      <button type="button" class="mobile-menu-btn" aria-label="Toggle Menu">&#9776;</button>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="container">
+      <span class="section-eyebrow">Account Settings</span>
+      <h1 class="section-title">User Profile</h1>
+      <p class="section-subtitle">Manage your contact details and organization information.</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:36px;">
+    <div class="container">
+      <div id="profileGuestBox" class="card" style="display:none;max-width:540px;margin:0 auto;text-align:center;">
+        <h2>Not Signed In</h2>
+        <p style="color:var(--ink-500);margin:10px 0 20px;">Please sign in to a Donor, NGO, or Admin account to view and edit your profile.</p>
+        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+          <a href="donor/login.html" class="btn btn-primary">Donor Login</a>
+          <a href="ngo/login.html" class="btn btn-secondary">NGO Login</a>
+          <a href="admin/login.html" class="btn btn-secondary">Admin Login</a>
+        </div>
+      </div>
+
+      <div id="profileFormCard" class="card" style="display:none;max-width:680px;margin:0 auto;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
+          <div>
+            <span id="profileRoleBadge" class="badge badge-completed">Role</span>
+            <h2 id="profileHeading" style="margin-top:6px;">Account Details</h2>
+          </div>
+          <a id="backToDashLink" href="index.html" class="btn btn-secondary btn-sm">Back to Dashboard</a>
+        </div>
+
+        <form id="profileForm" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="profName">Full Name</label>
+              <input id="profName" class="form-control" required data-validate />
+              <span class="form-error"></span>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="profOrg">Organization</label>
+              <input id="profOrg" class="form-control" required data-validate />
+              <span class="form-error"></span>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="profEmail">Email (Read-Only)</label>
+              <input id="profEmail" class="form-control" readonly style="background:var(--cream-100);" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="profPhone">Phone Number</label>
+              <input id="profPhone" class="form-control" required data-validate />
+              <span class="form-error"></span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="profAddress">Address</label>
+            <input id="profAddress" class="form-control" required data-validate />
+            <span class="form-error"></span>
+          </div>
+
+          <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:8px;">
+            <button type="submit" class="btn btn-primary">Save Profile Changes</button>
+            <button type="button" id="profileLogoutBtn" class="btn btn-danger">Sign Out</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/api-client.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", async () => {
+      const user = await window.FoodBridgeAPI.fetchCurrentUser();
+      if (!user) {
+        document.getElementById("profileGuestBox").style.display = "block";
+        return;
+      }
+
+      document.getElementById("profileFormCard").style.display = "block";
+      document.getElementById("profileRoleBadge").textContent = user.role.toUpperCase();
+      document.getElementById("profileHeading").textContent = user.name;
+      document.getElementById("backToDashLink").href = window.FoodBridgeAuth.getDashboardPath(user.role);
+
+      document.getElementById("profName").value = user.name || "";
+      document.getElementById("profOrg").value = user.organization || "";
+      document.getElementById("profEmail").value = user.email || "";
+      document.getElementById("profPhone").value = user.phone || "";
+      document.getElementById("profAddress").value = user.address || "";
+
+      document.getElementById("profileLogoutBtn").addEventListener("click", () => {
+        window.FoodBridgeAuth.logoutAndRedirect("index.html");
+      });
+
+      document.getElementById("profileForm").addEventListener("submit", async function (e) {
+        e.preventDefault();
+        if (!window.FoodBridgeUI.validateForm(this)) return;
+        try {
+          await window.FoodBridgeAPI.updateProfile({
+            name: document.getElementById("profName").value.trim(),
+            organization: document.getElementById("profOrg").value.trim(),
+            phone: document.getElementById("profPhone").value.trim(),
+            address: document.getElementById("profAddress").value.trim()
+          });
+          window.FoodBridgeUI.showToast("Profile updated in database!");
+        } catch (err) {
+          window.FoodBridgeUI.showToast(err.message, true);
+        }
+      });
+    });
+  </script>
+</body>
+</html>

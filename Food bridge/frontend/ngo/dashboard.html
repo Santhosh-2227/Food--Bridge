@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NGO Dashboard — FoodBridge</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Kannada:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/variables.css" />
+  <link rel="stylesheet" href="../assets/css/main.css" />
+  <link rel="stylesheet" href="../assets/css/dashboard.css" />
+</head>
+<body>
+  <div class="lang-topbar">
+    <div class="lang-topbar-inner" style="max-width:100%;">
+      <span>FoodBridge &mdash; NGO Partner Portal</span>
+      <div class="lang-switcher">
+        <button type="button" class="lang-btn active" data-lang-btn="en">English</button>
+        <button type="button" class="lang-btn" data-lang-btn="kn">ಕನ್ನಡ</button>
+        <button type="button" class="lang-btn" data-lang-btn="hi">हिन्दी</button>
+      </div>
+    </div>
+  </div>
+
+  <header class="navbar">
+    <div class="container nav-inner" style="max-width:100%;">
+      <a href="../index.html" class="brand-logo"><span class="brand-mark">&#128154;</span> FoodBridge</a>
+      <div style="display:flex;align-items:center;gap:12px;">
+        <a href="../marketplace.html" class="btn btn-secondary btn-sm" data-i18n="dash.marketplace">Food Marketplace</a>
+        <div class="nav-dropdown" id="notifBellDropdown">
+          <button type="button" id="notifBellBtn" class="btn btn-secondary btn-sm" data-dropdown-toggle aria-label="Notifications">
+            &#128276; <span id="notifUnreadBadge" class="badge badge-danger" style="display:none;padding:2px 6px;font-size:0.7rem;">0</span>
+          </button>
+          <div class="nav-dropdown-menu" style="width:320px;padding:0;overflow:hidden;">
+            <div style="padding:10px 12px;font-weight:700;border-bottom:1px solid var(--border);background:var(--cream-100);">Notifications</div>
+            <div id="notifDropdownList" style="max-height:280px;overflow-y:auto;"></div>
+          </div>
+        </div>
+        <button type="button" id="topLogoutBtn" class="btn btn-danger btn-sm" data-i18n="nav.signOut">Sign Out</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="portal-layout">
+    <aside class="portal-sidebar">
+      <div>
+        <span class="portal-role-pill">NGO Portal</span>
+        <ul class="sidebar-nav">
+          <li><button type="button" class="sidebar-link active" data-panel="panel-overview" data-i18n="dash.overview">Dashboard</button></li>
+          <li><button type="button" class="sidebar-link" data-panel="panel-browse" data-i18n="dash.browseFood">Browse Available Food</button></li>
+          <li><button type="button" class="sidebar-link" data-panel="panel-requests" data-i18n="dash.myRequests">My Food Requests</button></li>
+          <li><button type="button" class="sidebar-link" data-panel="panel-received" data-i18n="dash.receivedFood">Received Food</button></li>
+          <li><button type="button" class="sidebar-link" data-panel="panel-requirements" data-i18n="dash.postReq">Post Food Requirements</button></li>
+          <li><button type="button" class="sidebar-link" data-panel="panel-notifications" data-i18n="dash.notifications">Notifications</button></li>
+          <li><button type="button" class="sidebar-link" data-panel="panel-impact" data-i18n="dash.myImpact">My Impact</button></li>
+          <li><button type="button" class="sidebar-link" data-panel="panel-profile" data-i18n="nav.profile">My Profile</button></li>
+          <li><button type="button" id="sidebarLogoutBtn" class="sidebar-link" data-i18n="nav.signOut">Logout</button></li>
+        </ul>
+      </div>
+      <div class="sidebar-user-box">
+        <strong id="ngoUserName">NGO Coordinator</strong>
+        <span id="ngoOrgName">NGO Organization</span>
+      </div>
+    </aside>
+
+    <main class="portal-main">
+      <div class="portal-header">
+        <div>
+          <h1 data-i18n="dash.ngoTitle">NGO Distribution Dashboard</h1>
+          <p>Together we fight hunger. Browse available food, post needs, and manage pickups.</p>
+        </div>
+        <a href="../track.html" class="btn btn-secondary" data-i18n="dash.trackOrder">Order Tracking</a>
+      </div>
+
+      <!-- 1. Dashboard Overview -->
+      <section id="panel-overview" class="portal-panel active">
+        <div class="kpi-grid" style="grid-template-columns:repeat(5,1fr);">
+          <div class="kpi-card"><div><div class="kpi-label">Available Food</div><div class="kpi-value" id="kpiAvailableCount">0</div></div><div class="kpi-icon">&#127834;</div></div>
+          <div class="kpi-card"><div><div class="kpi-label" data-i18n="dash.myRequests">My Requests</div><div class="kpi-value" id="kpiMyRequests">0</div></div><div class="kpi-icon">&#128203;</div></div>
+          <div class="kpi-card"><div><div class="kpi-label">Accepted / Active</div><div class="kpi-value" id="kpiInTransit">0</div></div><div class="kpi-icon">&#128666;</div></div>
+          <div class="kpi-card"><div><div class="kpi-label" data-i18n="dash.receivedFood">Food Received</div><div class="kpi-value" id="kpiCompletedNgo">0</div></div><div class="kpi-icon">&#10004;</div></div>
+          <div class="kpi-card"><div><div class="kpi-label" data-i18n="dash.peopleHelped">People Helped</div><div class="kpi-value" id="kpiNgoPeopleHelped">0</div></div><div class="kpi-icon">&#128154;</div></div>
+        </div>
+
+        <div class="charts-grid" style="grid-template-columns:1.25fr 1fr;">
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+              <h3>Latest Available Donations</h3>
+              <button type="button" class="btn btn-secondary btn-sm" id="goBrowseBtn">Browse All &rarr;</button>
+            </div>
+            <div id="ngoOverviewAvailableList" style="display:grid;gap:12px;"></div>
+          </div>
+          <div class="card">
+            <h3 style="margin-bottom:14px;">Recent Notifications</h3>
+            <div id="ngoOverviewNotifs" style="display:grid;gap:10px;"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Browse Available Food -->
+      <section id="panel-browse" class="portal-panel">
+        <div class="filter-bar">
+          <input id="ngoSearchInput" class="form-control search-input" placeholder="Search food, donor, or location..." />
+          <select id="ngoCategoryFilter" class="form-control">
+            <option value="">All Categories</option>
+            <option>Cooked Meals</option>
+            <option>Bakery &amp; Snacks</option>
+            <option>Fresh Produce</option>
+            <option>Packaged &amp; Dry Goods</option>
+          </select>
+          <input id="ngoMinServingsFilter" type="number" class="form-control" style="width:150px;" placeholder="Min servings" />
+          <input id="ngoExpiryFilter" type="date" class="form-control" />
+        </div>
+        <div id="availableFoodGrid" class="food-grid"></div>
+      </section>
+
+      <!-- 3. My Food Requests -->
+      <section id="panel-requests" class="portal-panel">
+        <h2 style="font-size:1.2rem;margin-bottom:16px;" data-i18n="dash.myRequests">My Food Requests</h2>
+        <div class="table-card">
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Request ID</th>
+                  <th>Food &amp; Donor</th>
+                  <th>Pickup Location</th>
+                  <th>Requested At</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="ngoRequestsTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Received Food -->
+      <section id="panel-received" class="portal-panel">
+        <h2 style="font-size:1.2rem;margin-bottom:16px;" data-i18n="dash.receivedFood">Received Food History</h2>
+        <div class="table-card">
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Donation ID</th>
+                  <th>Food Item</th>
+                  <th>Donor</th>
+                  <th>Pickup Location</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="ngoReceivedTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Post Food Requirements -->
+      <section id="panel-requirements" class="portal-panel">
+        <div class="charts-grid" style="grid-template-columns:1fr 1.1fr;">
+          <div class="card">
+            <h2 style="margin-bottom:8px;">Post Food Requirement</h2>
+            <p style="font-size:0.88rem;color:var(--ink-500);margin-bottom:16px;">
+              All registered donors will receive an in-app notification when you publish a requirement.
+            </p>
+            <form id="postReqForm" novalidate>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">Category</label>
+                  <select id="reqCategory" class="form-control">
+                    <option>Rice &amp; Grains</option>
+                    <option>Vegetables</option>
+                    <option>Milk &amp; Dairy</option>
+                    <option>Fruits</option>
+                    <option>Bread &amp; Bakery</option>
+                    <option>Cooked Meals</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Food Item</label>
+                  <input id="reqFoodItem" class="form-control" required data-validate placeholder="e.g., Rice, Milk, Vegetables" />
+                  <span class="form-error"></span>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">Required Quantity</label>
+                  <input id="reqQty" class="form-control" required data-validate placeholder="e.g., 25 kg" />
+                  <span class="form-error"></span>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">People to Serve</label>
+                  <input id="reqPeople" type="number" class="form-control" required data-validate placeholder="e.g., 100" />
+                  <span class="form-error"></span>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">Location</label>
+                  <input id="reqLocation" class="form-control" required data-validate />
+                  <span class="form-error"></span>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Required Date</label>
+                  <input id="reqDate" type="date" class="form-control" required data-validate />
+                  <span class="form-error"></span>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Additional Description</label>
+                <textarea id="reqDesc" rows="2" class="form-control" placeholder="Details about shelter or distribution timing..."></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary" style="width:100%;">Publish Requirement &amp; Notify Donors</button>
+            </form>
+          </div>
+
+          <div class="card">
+            <h3 style="margin-bottom:14px;">Posted Requirements &amp; Donor Responses</h3>
+            <div id="ngoPostedReqsList" style="display:grid;gap:12px;"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Notifications -->
+      <section id="panel-notifications" class="portal-panel">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+          <h2 style="font-size:1.25rem;" data-i18n="dash.notifications">Notifications</h2>
+          <button type="button" id="ngoMarkAllReadBtn" class="btn btn-secondary btn-sm">Mark All Read</button>
+        </div>
+        <div id="ngoNotificationsList" class="card" style="padding:0;overflow:hidden;"></div>
+      </section>
+
+      <!-- 7. My Impact -->
+      <section id="panel-impact" class="portal-panel">
+        <h2 style="font-size:1.25rem;margin-bottom:16px;" data-i18n="dash.myImpact">My Impact</h2>
+        <div id="ngoImpactPanel"></div>
+      </section>
+
+      <!-- 8. My Profile -->
+      <section id="panel-profile" class="portal-panel">
+        <div class="card" style="max-width:640px;">
+          <h2 style="margin-bottom:16px;" data-i18n="nav.profile">My Profile</h2>
+          <form id="ngoProfileForm" novalidate>
+            <div class="form-row">
+              <div class="form-group"><label class="form-label">Coordinator Name</label><input id="npName" class="form-control" required data-validate /><span class="form-error"></span></div>
+              <div class="form-group"><label class="form-label">NGO Name</label><input id="npOrg" class="form-control" required data-validate /><span class="form-error"></span></div>
+            </div>
+            <div class="form-row">
+              <div class="form-group"><label class="form-label">Email</label><input id="npEmail" class="form-control" readonly style="background:var(--cream-100);" /></div>
+              <div class="form-group"><label class="form-label">Phone</label><input id="npPhone" class="form-control" required data-validate /><span class="form-error"></span></div>
+            </div>
+            <div class="form-group"><label class="form-label">Location / Address</label><input id="npAddress" class="form-control" required data-validate /><span class="form-error"></span></div>
+            <button type="submit" class="btn btn-primary">Save Profile</button>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Food Details & Request Modal -->
+  <div id="foodDetailModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 style="font-size:1.25rem;">Food Donation Details</h2>
+        <button type="button" id="closeFoodModal" class="modal-close" aria-label="Close">&times;</button>
+      </div>
+      <div id="foodModalBody"></div>
+    </div>
+  </div>
+
+  <script src="../assets/js/i18n.js"></script>
+  <script src="../assets/js/food-images.js"></script>
+  <script src="../assets/js/api-client.js"></script>
+  <script src="../assets/js/auth.js"></script>
+  <script src="../assets/js/ui.js"></script>
+  <script src="../assets/js/ngo.js"></script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Donor Login — FoodBridge</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/variables.css" />
+  <link rel="stylesheet" href="../assets/css/main.css" />
+  <link rel="stylesheet" href="../assets/css/landing.css" />
+</head>
+<body>
+    <div class="lang-topbar">
+    <div class="lang-topbar-inner">
+      <span>FoodBridge &mdash; Connecting Surplus Food with People in Need</span>
+      <div class="lang-switcher" role="group" aria-label="Language Selector">
+        <button type="button" class="lang-btn active" data-lang-btn="en">English</button>
+        <button type="button" class="lang-btn" data-lang-btn="kn">?????</button>
+        <button type="button" class="lang-btn" data-lang-btn="hi">??????</button>
+      </div>
+    </div>
+  </div>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="../index.html" class="brand-logo"><span class="brand-mark">FB</span> FoodBridge</a>
+      <ul class="nav-links">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../how-it-works.html">How It Works</a></li>
+        <li><a href="../track.html">Track Donation</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="../ngo/login.html" class="btn btn-secondary btn-sm">NGO Portal</a>
+        <a href="register.html" class="btn btn-primary btn-sm">Register Donor</a>
+      </div>
+      <button type="button" class="mobile-menu-btn" aria-label="Toggle Menu">&#9776;</button>
+    </div>
+  </header>
+
+  <div class="auth-wrapper">
+    <aside class="auth-aside">
+      <div>
+        <span class="section-eyebrow" style="background:rgba(255,255,255,0.14);color:#a8f0c6;">Donor Portal</span>
+        <h2>Share Surplus Food With Verified NGOs</h2>
+        <p>Log surplus meals from your restaurant, hotel, catering event, or home kitchen and track every pickup in real time.</p>
+      </div>
+      <div style="font-size:0.86rem;color:#a8c5b5;">
+        Separate Donor Workspace &bull; Real-Time 5-Stage Tracking
+      </div>
+    </aside>
+
+    <main class="auth-main">
+      <div class="auth-card">
+        <h1 style="font-family:var(--font-display);font-size:1.75rem;">Donor Sign In</h1>
+        <p style="color:var(--ink-500);font-size:0.92rem;margin-top:4px;margin-bottom:22px;">
+          Access your donor dashboard to list &amp; track food donations.
+        </p>
+
+        <form id="donorLoginForm" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="donorEmail">Email Address</label>
+            <input id="donorEmail" type="email" class="form-control" required data-validate placeholder="donor@foodbridge.demo" />
+            <span class="form-error"></span>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="donorPassword">Password</label>
+            <input id="donorPassword" type="password" class="form-control" required data-validate data-minlen="6" placeholder="Enter password" />
+            <span class="form-error"></span>
+          </div>
+          <button type="submit" class="btn btn-primary btn-lg" style="width:100%;">Sign In to Donor Dashboard</button>
+        </form>
+
+        <p style="margin-top:20px;text-align:center;font-size:0.9rem;color:var(--ink-500);">
+          New donor? <a href="register.html" style="color:var(--green-700);font-weight:700;">Create a Donor Account</a>
+        </p>
+      </div>
+    </main>
+  </div>
+
+  <script src="../assets/js/i18n.js"></script>
+  <script src="../assets/js/api-client.js"></script>
+  <script src="../assets/js/auth.js"></script>
+  <script src="../assets/js/ui.js"></script>
+  <script>
+    document.getElementById("donorLoginForm").addEventListener("submit", async function (e) {
+      e.preventDefault();
+      if (!window.FoodBridgeUI.validateForm(this)) return;
+      try {
+        await window.FoodBridgeAPI.login(
+          document.getElementById("donorEmail").value,
+          document.getElementById("donorPassword").value,
+          "donor"
+        );
+        window.location.href = "dashboard.html";
+      } catch (err) {
+        window.FoodBridgeUI.showToast(err.message, true);
+      }
+    });
+  </script>
+</body>
+</html>

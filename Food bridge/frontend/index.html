@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FoodBridge — Good Food Deserves a Second Chance</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Kannada:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/variables.css" />
+  <link rel="stylesheet" href="assets/css/main.css" />
+  <link rel="stylesheet" href="assets/css/landing.css" />
+</head>
+<body>
+  <!-- Language Selector Top Bar -->
+  <div class="lang-topbar">
+    <div class="lang-topbar-inner">
+      <span>FoodBridge &mdash; Connecting Surplus Food with People in Need</span>
+      <div class="lang-switcher" role="group" aria-label="Language Selector">
+        <button type="button" class="lang-btn active" data-lang-btn="en">English</button>
+        <button type="button" class="lang-btn" data-lang-btn="kn">ಕನ್ನಡ</button>
+        <button type="button" class="lang-btn" data-lang-btn="hi">हिन्दी</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand-logo">
+        <span class="brand-mark">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+        </span>
+        FoodBridge
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#top" class="active" data-i18n="nav.home">Home</a></li>
+        <li><a href="#about-us" data-i18n="nav.about">About Us</a></li>
+        <li><a href="#how-it-works" data-i18n="nav.how">How It Works</a></li>
+        <li><a href="#our-impact" data-i18n="nav.impact">Our Impact</a></li>
+        <li><a href="#contact-us" data-i18n="nav.contact">Contact Us</a></li>
+        <li><a href="track.html" data-i18n="nav.track">Track Donation</a></li>
+      </ul>
+
+      <div class="nav-actions" data-auth-nav data-base-prefix="">
+        <div class="nav-dropdown">
+          <button type="button" class="btn btn-secondary btn-sm" data-dropdown-toggle data-i18n="nav.login">Login</button>
+          <div class="nav-dropdown-menu">
+            <a href="donor/login.html">Donor Portal</a>
+            <a href="ngo/login.html">NGO Portal</a>
+            <a href="admin/login.html">Admin Console</a>
+          </div>
+        </div>
+        <a href="#choose-portal" class="btn btn-primary btn-sm" data-i18n="nav.getStarted">Get Started</a>
+      </div>
+
+      <button type="button" class="mobile-menu-btn" aria-label="Toggle Menu">&#9776;</button>
+    </div>
+  </header>
+
+  <!-- 1. Hero Section -->
+  <section class="hero" id="top">
+    <div class="hero-decor" aria-hidden="true">
+      <span class="float-leaf float-leaf-1">&#127807;</span>
+      <span class="float-leaf float-leaf-2">&#127811;</span>
+      <span class="float-heart float-heart-1">&#128154;</span>
+      <span class="float-heart float-heart-2">&#129293;</span>
+    </div>
+
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-badge">
+          <span class="hero-badge-dot"></span>
+          <span data-i18n="hero.badge">Real Food, Real Impact</span>
+        </div>
+        <h1 class="hero-title" data-i18n="hero.title">Good Food Deserves a Second Chance.</h1>
+        <p class="hero-desc" data-i18n="hero.subtitle">
+          Bridge the gap between surplus food and those in need — because no food should go to waste.
+        </p>
+
+        <div class="hero-cta">
+          <a href="donor/login.html" class="btn btn-lg hero-btn-primary" data-i18n="hero.donateBtn">Donate Food</a>
+          <a href="ngo/login.html" class="btn btn-lg hero-btn-glass" data-i18n="hero.ngoBtn">Join as NGO</a>
+        </div>
+
+        <div class="hero-stats-row">
+          <div class="hero-stat-card">
+            <div class="hero-stat-icon">&#127858;</div>
+            <div>
+              <strong id="heroMealsStat">0</strong>
+              <span data-i18n="hero.stat1">Meals Shared</span>
+            </div>
+          </div>
+          <div class="hero-stat-card">
+            <div class="hero-stat-icon">&#127968;</div>
+            <div>
+              <strong id="heroNgosStat">0</strong>
+              <span data-i18n="hero.stat2">NGOs Registered</span>
+            </div>
+          </div>
+          <div class="hero-stat-card">
+            <div class="hero-stat-icon">&#128205;</div>
+            <div>
+              <strong id="heroCitiesStat">0</strong>
+              <span data-i18n="hero.stat3">Cities Covered</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-image-frame">
+          <img
+            src="https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=1000&q=80"
+            alt="Fresh surplus vegetables and wholesome food bowl"
+          />
+        </div>
+        <div class="hero-float-card hero-float-top">
+          <span>&#127807;</span>
+          <span data-i18n="hero.badge">Real Food, Real Impact</span>
+        </div>
+        <div class="hero-float-card hero-float-bottom">
+          <span>&#9201;</span>
+          <span>Live 5-Stage Tracking</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 & 6. Why FoodBridge + Live Recent Donation Activity -->
+  <section class="section section-white">
+    <div class="container why-activity-grid">
+      <div class="reveal">
+        <h2 class="section-title" data-i18n="why.title">Why FoodBridge?</h2>
+        <p class="section-subtitle" data-i18n="why.subtitle">
+          A simple yet powerful way to reduce food waste and create a healthier, kinder community.
+        </p>
+
+        <div class="why-cards-grid">
+          <div class="why-mini-card">
+            <div class="why-mini-icon">&#9851;</div>
+            <h3 data-i18n="why.c1.title">Reduce Food Waste</h3>
+            <p data-i18n="why.c1.desc">Rescue edible surplus from restaurants, hotels, and events before it spoils.</p>
+          </div>
+          <div class="why-mini-card">
+            <div class="why-mini-icon">&#129309;</div>
+            <h3 data-i18n="why.c2.title">Support Communities</h3>
+            <p data-i18n="why.c2.desc">Deliver nutritious meals directly to shelters, orphanages, and community kitchens.</p>
+          </div>
+          <div class="why-mini-card">
+            <div class="why-mini-icon">&#127793;</div>
+            <h3 data-i18n="why.c3.title">Build a Sustainable Future</h3>
+            <p data-i18n="why.c3.desc">Cut landfill methane emissions through smart local food redistribution.</p>
+          </div>
+          <div class="why-mini-card">
+            <div class="why-mini-icon">&#128154;</div>
+            <h3 data-i18n="why.c4.title">Make a Real Impact</h3>
+            <p data-i18n="why.c4.desc">Track every meal from kitchen pickup to final community delivery.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="activity-feed-card reveal">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+          <h3 style="font-size:1.15rem;font-weight:800;" data-i18n="activity.title">Recent Activity</h3>
+          <a href="track.html" style="font-size:0.85rem;font-weight:700;color:var(--green-700);">View All &rarr;</a>
+        </div>
+        <div id="publicActivityFeed">
+          <p style="color:var(--ink-500);font-size:0.9rem;" data-i18n="activity.empty">
+            Loading live database activity...
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. About FoodBridge -->
+  <section class="section section-cream" id="about-us">
+    <div class="container about-split">
+      <div class="reveal">
+        <span class="section-eyebrow" data-i18n="about.eyebrow">About FoodBridge</span>
+        <h2 class="section-title" data-i18n="about.title">A Community-Driven Food Rescue Network</h2>
+        <p class="section-subtitle" data-i18n="about.desc">
+          FoodBridge is a community-driven platform connecting food donors, NGOs, and volunteers to reduce food waste and fight hunger.
+        </p>
+        <div class="card" style="margin-top:22px;padding:20px;">
+          <h3 style="font-size:1.05rem;color:var(--green-800);" data-i18n="about.missionTitle">Our Mission</h3>
+          <p style="color:var(--ink-500);margin-top:6px;font-size:0.92rem;" data-i18n="about.missionDesc">
+            To build a sustainable future by ensuring that good food reaches those who need it most.
+          </p>
+        </div>
+      </div>
+      <div class="about-image reveal">
+        <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=900&q=80" alt="Community food rescue volunteers" />
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. How It Works -->
+  <section class="section section-white" id="how-it-works">
+    <div class="container">
+      <div class="section-header-center reveal">
+        <span class="section-eyebrow" data-i18n="how.eyebrow">Simple 3-Step Flow</span>
+        <h2 class="section-title" data-i18n="how.title">How It Works</h2>
+      </div>
+
+      <div class="steps-grid">
+        <div class="card card-hover step-card reveal">
+          <div class="step-number">01</div>
+          <h3 data-i18n="how.s1.title">1. Donate Food</h3>
+          <p style="color:var(--ink-500);margin-top:8px;" data-i18n="how.s1.desc">Share surplus food with quantity, expiry, and pickup details.</p>
+        </div>
+        <div class="card card-hover step-card reveal">
+          <div class="step-number">02</div>
+          <h3 data-i18n="how.s2.title">2. NGOs Receive It</h3>
+          <p style="color:var(--ink-500);margin-top:8px;" data-i18n="how.s2.desc">Nearby verified NGOs review listings and request pickup.</p>
+        </div>
+        <div class="card card-hover step-card reveal">
+          <div class="step-number">03</div>
+          <h3 data-i18n="how.s3.title">3. Food Reaches People</h3>
+          <p style="color:var(--ink-500);margin-top:8px;" data-i18n="how.s3.desc">Food is collected safely and delivered to communities in need.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Choose Your Portal (Dark Green Section) -->
+  <section class="portal-showcase" id="choose-portal">
+    <div class="container">
+      <div class="section-header-center reveal">
+        <h2 class="section-title" style="color:var(--white);" data-i18n="portal.title">Choose Your Portal</h2>
+        <p class="section-subtitle" style="color:#cbe3d5;" data-i18n="portal.subtitle">
+          Together, we can make a bigger impact. Select your role to get started.
+        </p>
+      </div>
+
+      <div class="portal-cards-grid">
+        <div class="portal-select-card portal-donor reveal">
+          <div class="portal-illustration">&#129367;</div>
+          <h3 data-i18n="portal.donor.title">I'm a Donor</h3>
+          <p data-i18n="portal.donor.desc">Have surplus food? Donate it and make a difference.</p>
+          <a href="donor/login.html" class="btn btn-portal-donor" data-i18n="portal.continue">Continue &rarr;</a>
+        </div>
+
+        <div class="portal-select-card portal-ngo reveal">
+          <div class="portal-illustration">&#127968;</div>
+          <h3 data-i18n="portal.ngo.title">I'm an NGO</h3>
+          <p data-i18n="portal.ngo.desc">Receive food donations and support your community.</p>
+          <a href="ngo/login.html" class="btn btn-portal-ngo" data-i18n="portal.continue">Continue &rarr;</a>
+        </div>
+
+        <div class="portal-select-card portal-admin reveal">
+          <div class="portal-illustration">&#128737;</div>
+          <h3 data-i18n="portal.admin.title">I'm an Admin</h3>
+          <p data-i18n="portal.admin.desc">Manage users, donations, and platform activities.</p>
+          <a href="admin/login.html" class="btn btn-portal-admin" data-i18n="portal.continue">Continue &rarr;</a>
+        </div>
+      </div>
+
+      <p style="text-align:center;margin-top:28px;color:#bce6ce;font-weight:600;" data-i18n="portal.tagline">
+        Different roles. One goal.
+      </p>
+    </div>
+  </section>
+
+  <!-- 7. Our Impact -->
+  <section class="impact-band" id="our-impact">
+    <div class="container">
+      <div class="section-header-center reveal">
+        <span class="section-eyebrow" style="background:rgba(255,255,255,0.14);color:#a8f0c6;" data-i18n="nav.impact">Our Impact</span>
+        <h2 class="section-title" style="color:var(--white);">Live Platform Metrics</h2>
+      </div>
+      <div class="impact-grid">
+        <div class="impact-card reveal">
+          <div class="impact-value" id="impactMeals">0</div>
+          <div class="impact-label" data-i18n="hero.stat1">Meals Shared</div>
+        </div>
+        <div class="impact-card reveal">
+          <div class="impact-value" id="impactDonations">0</div>
+          <div class="impact-label" data-i18n="dash.totalDonations">Total Donations</div>
+        </div>
+        <div class="impact-card reveal">
+          <div class="impact-value" id="impactNgos">0</div>
+          <div class="impact-label" data-i18n="hero.stat2">NGOs Registered</div>
+        </div>
+        <div class="impact-card reveal">
+          <div class="impact-value" id="impactCities">0</div>
+          <div class="impact-label" data-i18n="hero.stat3">Cities Covered</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Food Rescue Alert System -->
+  <section class="section section-white">
+    <div class="container">
+      <div class="rescue-banner reveal">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">
+          <div>
+            <h2 style="font-family:var(--font-display);font-size:1.7rem;" data-i18n="rescue.title">Food Rescue Alert System</h2>
+            <p style="color:#cce4d6;margin-top:6px;max-width:740px;" data-i18n="rescue.desc">
+              No food goes to waste. If no NGO accepts within the deadline, alerts notify nearby NGOs and community fridges before expiry.
+            </p>
+          </div>
+          <a href="marketplace.html" class="btn btn-sm hero-btn-glass" data-i18n="dash.marketplace">Food Marketplace</a>
+        </div>
+        <div class="rescue-flow">
+          <div class="rescue-node"><strong data-i18n="rescue.st1">1. Donor uploads food</strong>With expiry &amp; pickup deadline</div>
+          <div class="rescue-node"><strong data-i18n="rescue.st2">2. NGOs receive it</strong>Nearby eligible NGOs alerted</div>
+          <div class="rescue-node"><strong data-i18n="rescue.st3">3. No one accepts?</strong>Priority reminders sent</div>
+          <div class="rescue-node"><strong data-i18n="rescue.st4">4. Rescue options</strong>Community fridges &amp; partners</div>
+          <div class="rescue-node"><strong data-i18n="rescue.st5">5. Expiry reached</strong>Marked expired &amp; stopped</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. Contact Us -->
+  <section class="section section-cream" id="contact-us">
+    <div class="container about-split" style="align-items:start;">
+      <div class="reveal">
+        <h2 class="section-title" data-i18n="contact.title">Contact Us</h2>
+        <p class="section-subtitle" data-i18n="contact.subtitle">
+          We'd love to hear from you! Reach out for support, partnerships, or any queries.
+        </p>
+        <div style="display:grid;gap:14px;margin-top:24px;">
+          <div class="card" style="padding:16px;"><strong>Email:</strong> support@foodbridge.org</div>
+          <div class="card" style="padding:16px;"><strong>Phone:</strong> +91 98765 43210</div>
+          <div class="card" style="padding:16px;"><strong>Location:</strong> Bengaluru, India</div>
+        </div>
+      </div>
+
+      <div class="card reveal">
+        <form id="homeContactForm" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="hcName">Name</label>
+            <input id="hcName" class="form-control" required data-validate placeholder="Your name" />
+            <span class="form-error"></span>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="hcEmail" data-i18n="auth.email">Email Address</label>
+            <input id="hcEmail" type="email" class="form-control" required data-validate placeholder="you@example.com" />
+            <span class="form-error"></span>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="hcMsg">Message</label>
+            <textarea id="hcMsg" rows="3" class="form-control" required data-validate data-minlen="5" placeholder="Write your message..."></textarea>
+            <span class="form-error"></span>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;" data-i18n="contact.send">Send Message</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. Footer -->
+  <footer class="footer" style="margin-top:0;">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="brand-logo" style="color:var(--white);">
+            <span class="brand-mark">&#128154;</span>
+            FoodBridge
+          </a>
+          <p data-i18n="footer.tagline">Fighting hunger, one donation at a time.</p>
+        </div>
+        <div>
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="#top" data-i18n="nav.home">Home</a></li>
+            <li><a href="#about-us" data-i18n="nav.about">About Us</a></li>
+            <li><a href="#how-it-works" data-i18n="nav.how">How It Works</a></li>
+            <li><a href="track.html" data-i18n="nav.track">Track Donation</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Portals</h4>
+          <ul>
+            <li><a href="donor/login.html">Donor Login</a></li>
+            <li><a href="ngo/login.html">NGO Login</a></li>
+            <li><a href="admin/login.html">Admin Console</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <ul>
+            <li>support@foodbridge.org</li>
+            <li>+91 98765 43210</li>
+            <li>Bengaluru, India</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 FoodBridge. All rights reserved.</span>
+        <span data-i18n="footer.tagline">Fighting hunger, one donation at a time.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/food-images.js"></script>
+  <script src="assets/js/api-client.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script>
+    function animateCount(el, target) {
+      if (!el) return;
+      const end = Number(target) || 0;
+      if (end === 0) { el.textContent = "0"; return; }
+      let cur = 0;
+      const step = Math.max(1, Math.ceil(end / 24));
+      const timer = setInterval(() => {
+        cur = Math.min(end, cur + step);
+        el.textContent = cur.toLocaleString();
+        if (cur >= end) clearInterval(timer);
+      }, 24);
+    }
+
+    document.addEventListener("DOMContentLoaded", async () => {
+      // Load REAL database activity & stats (never fake)
+      const feed = document.getElementById("publicActivityFeed");
+      try {
+        const data = await window.FoodBridgeAPI.getPublicActivity();
+        animateCount(document.getElementById("heroMealsStat"), data.stats.mealsShared);
+        animateCount(document.getElementById("heroNgosStat"), data.stats.ngosRegistered);
+        animateCount(document.getElementById("heroCitiesStat"), data.stats.citiesCovered);
+
+        animateCount(document.getElementById("impactMeals"), data.stats.mealsShared);
+        animateCount(document.getElementById("impactDonations"), data.stats.totalDonations);
+        animateCount(document.getElementById("impactNgos"), data.stats.ngosRegistered);
+        animateCount(document.getElementById("impactCities"), data.stats.citiesCovered);
+
+        if (!data.recent.length) {
+          feed.innerHTML = `<p style="color:var(--ink-500);font-size:0.9rem;">${window.FoodBridgeI18n.t("activity.empty")}</p>`;
+        } else {
+          feed.innerHTML = data.recent.map((d) => {
+            const img = window.FoodBridgeImages.resolve(d.foodName, d.category, d.foodImage);
+            return `
+              <div class="activity-feed-item">
+                <img class="activity-thumb" src="${img}" alt="${window.FoodBridgeUI.escapeHtml(d.foodName)}" />
+                <div style="flex:1;min-width:0;">
+                  <strong style="display:block;font-size:0.92rem;">${window.FoodBridgeUI.escapeHtml(d.donorName)} donated ${window.FoodBridgeUI.escapeHtml(d.foodName)}</strong>
+                  <span style="font-size:0.8rem;color:var(--ink-500);">${window.FoodBridgeUI.escapeHtml(d.quantity)} &bull; ${window.FoodBridgeUI.escapeHtml(d.createdAt)}</span>
+                </div>
+                ${window.FoodBridgeUI.statusBadge(d.status)}
+              </div>
+            `;
+          }).join("");
+        }
+      } catch {
+        feed.innerHTML = `<p style="color:var(--ink-500);font-size:0.9rem;">${window.FoodBridgeI18n.t("activity.empty")}</p>`;
+      }
+
+      document.getElementById("homeContactForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        if (!window.FoodBridgeUI.validateForm(this)) return;
+        window.FoodBridgeUI.showToast(window.FoodBridgeI18n.t("msg.contactSuccess"));
+        this.reset();
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How It Works — FoodBridge</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/variables.css" />
+  <link rel="stylesheet" href="assets/css/main.css" />
+  <link rel="stylesheet" href="assets/css/landing.css" />
+</head>
+<body>
+    <div class="lang-topbar">
+    <div class="lang-topbar-inner">
+      <span>FoodBridge &mdash; Connecting Surplus Food with People in Need</span>
+      <div class="lang-switcher" role="group" aria-label="Language Selector">
+        <button type="button" class="lang-btn active" data-lang-btn="en">English</button>
+        <button type="button" class="lang-btn" data-lang-btn="kn">?????</button>
+        <button type="button" class="lang-btn" data-lang-btn="hi">??????</button>
+      </div>
+    </div>
+  </div>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand-logo"><span class="brand-mark">FB</span> FoodBridge</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="how-it-works.html" class="active">How It Works</a></li>
+        <li><a href="track.html">Track Donation</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="nav-actions" data-auth-nav data-base-prefix="">
+        <a href="donor/login.html" class="btn btn-secondary btn-sm">Donor Login</a>
+        <a href="ngo/login.html" class="btn btn-primary btn-sm">NGO Login</a>
+      </div>
+      <button type="button" class="mobile-menu-btn" aria-label="Toggle Menu">&#9776;</button>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="container">
+      <span class="section-eyebrow">End-to-End Lifecycle</span>
+      <h1 class="section-title">How Food Moves From Kitchens to Communities</h1>
+      <p class="section-subtitle">
+        Every donation follows a verified 5-stage tracking lifecycle so donors, NGOs, and administrators always know where food is.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section-white">
+    <div class="container">
+      <div class="steps-grid">
+        <div class="card step-card">
+          <div class="step-number">01</div>
+          <h3>Donor Lists Surplus</h3>
+          <p>Donor enters food name, category, servings, preparation date, expiry time, and pickup address. Status starts as <strong>Pending</strong>.</p>
+        </div>
+        <div class="card step-card">
+          <div class="step-number">02</div>
+          <h3>NGO Requests Batch</h3>
+          <p>Verified NGOs browse available food, inspect details, and submit a pickup request. Status updates to <strong>Accepted</strong>.</p>
+        </div>
+        <div class="card step-card">
+          <div class="step-number">03</div>
+          <h3>Packed &amp; Ready</h3>
+          <p>Donor seals the food safely and marks it <strong>Ready for Pickup</strong> for the arriving NGO volunteer team.</p>
+        </div>
+        <div class="card step-card">
+          <div class="step-number">04</div>
+          <h3>Collected &amp; Served</h3>
+          <p>Volunteers mark <strong>Collected</strong> at pickup and <strong>Completed</strong> once distributed to people in need.</p>
+        </div>
+      </div>
+
+      <div class="cta-banner" style="margin-top:52px;">
+        <div>
+          <h2 class="section-title" style="font-size:1.75rem;">See Live Tracking in Action</h2>
+          <p class="section-subtitle" style="margin-top:6px;">Inspect any sample donation ID across all five lifecycle stages.</p>
+        </div>
+        <a href="track.html" class="btn btn-primary btn-lg">Open Tracking Module</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom" style="padding-top:0;">
+        <span>&copy; 2026 FoodBridge — Connecting Surplus Food with People in Need.</span>
+        <span><a href="index.html" style="color:#a8f0c6;">Back to Home</a></span>
+      </div>
+    </div>
+  </footer>
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/api-client.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/ui.js"></script>
+</body>
+</html>

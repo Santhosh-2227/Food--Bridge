@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Track Donation — FoodBridge</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/variables.css" />
+  <link rel="stylesheet" href="assets/css/main.css" />
+  <link rel="stylesheet" href="assets/css/landing.css" />
+  <link rel="stylesheet" href="assets/css/dashboard.css" />
+</head>
+<body>
+    <div class="lang-topbar">
+    <div class="lang-topbar-inner">
+      <span>FoodBridge &mdash; Connecting Surplus Food with People in Need</span>
+      <div class="lang-switcher" role="group" aria-label="Language Selector">
+        <button type="button" class="lang-btn active" data-lang-btn="en">English</button>
+        <button type="button" class="lang-btn" data-lang-btn="kn">?????</button>
+        <button type="button" class="lang-btn" data-lang-btn="hi">??????</button>
+      </div>
+    </div>
+  </div>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand-logo"><span class="brand-mark">FB</span> FoodBridge</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="how-it-works.html">How It Works</a></li>
+        <li><a href="track.html" class="active">Track Donation</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="nav-actions" data-auth-nav data-base-prefix="">
+        <a href="donor/login.html" class="btn btn-secondary btn-sm">Donor Login</a>
+        <a href="ngo/login.html" class="btn btn-primary btn-sm">NGO Login</a>
+      </div>
+      <button type="button" class="mobile-menu-btn" aria-label="Toggle Menu">&#9776;</button>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="container">
+      <span class="section-eyebrow">5-Stage Live Tracking</span>
+      <h1 class="section-title">Track Any Food Donation</h1>
+      <p class="section-subtitle">
+        Follow a donation across Pending, Accepted, Ready for Pickup, Collected, and Completed stages.
+      </p>
+
+      <form id="trackSearchForm" style="margin-top:26px;display:flex;gap:12px;flex-wrap:wrap;max-width:560px;">
+        <input id="trackIdInput" class="form-control" style="flex:1;min-width:220px;" placeholder="Enter Donation ID (e.g., FB-2026-1041)" />
+        <button type="submit" class="btn btn-primary">Track Status</button>
+      </form>
+
+      <div style="margin-top:16px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <span style="font-size:0.84rem;color:var(--ink-500);font-weight:600;">Sample IDs:</span>
+        <div id="recentTrackIds" style="display:flex;gap:8px;flex-wrap:wrap;"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:42px;">
+    <div class="container" id="trackResultBox"></div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom" style="padding-top:0;">
+        <span>&copy; 2026 FoodBridge — Transparent Food Rescue Tracking.</span>
+        <span><a href="index.html" style="color:#a8f0c6;">Back to Home</a></span>
+      </div>
+    </div>
+  </footer>
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/food-images.js"></script>
+  <script src="assets/js/api-client.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script src="assets/js/tracking.js"></script>
+</body>
+</html>
