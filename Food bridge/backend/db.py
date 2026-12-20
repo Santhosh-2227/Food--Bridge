@@ -16,7 +16,9 @@ def get_connection(use_db=True):
     }
     if use_db:
         params["database"] = Config.MYSQL_DB
+    params["ssl"] = {"ssl": {}}
     return pymysql.connect(**params)
+    
 
 
 def init_database():
